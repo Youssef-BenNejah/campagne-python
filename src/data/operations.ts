@@ -19,13 +19,24 @@ export const operations: War[] = [
     difficulty: 3,
     sourceNote: "Combine 03_calcul_arithmetique.md (nombres premiers), 01_tri.md (sélection) et 02_recherche.md (dichotomie)",
     briefing:
-      "BRIEFING — Un signal brouillé a été intercepté dans le tableau t : seuls " +
-      "les nombres premiers qu'il contient sont des fréquences réelles, le " +
-      "reste est du bruit. Ta mission : 1) isoler les fréquences premières, " +
-      "2) les classer par puissance décroissante, 3) localiser par " +
-      "dichotomie le rang exact de la fréquence cible dans ce classement. " +
-      "Écris la fonction operation_crible(t, cible) qui renvoie ce rang, ou " +
-      "-1 si la cible n'est pas une fréquence premières valide du signal.",
+      "BRIEFING — Le poste d'écoute a capté un signal brouillé en provenance " +
+      "du secteur nord, enregistré dans le tableau t. Les analystes savent " +
+      "déjà une chose : dans ce code, seules les fréquences premières " +
+      "correspondent à un émetteur réel — tout le reste n'est que du bruit " +
+      "de fond destiné à noyer la véritable transmission. Ta mission se " +
+      "déroule en trois temps : 1) isoler les fréquences premières présentes " +
+      "dans t et écarter le bruit, 2) classer ces fréquences par puissance " +
+      "décroissante, exactement comme l'opérateur radio classe les signaux " +
+      "les plus forts en tête, 3) localiser par dichotomie le rang exact où " +
+      "se trouve la fréquence cible dans ce classement, pour confirmer ou " +
+      "infirmer sa présence. Écris la fonction operation_crible(t, cible) " +
+      "qui renvoie ce rang, ou -1 si la cible n'est pas une fréquence " +
+      "première valide du signal intercepté.",
+    hints: [
+      "Commence par séparer le problème en deux étapes bien distinctes : d'abord filtrer (ne garder que les nombres premiers de t), puis seulement trier le résultat filtré — ne mélange pas les deux dans la même boucle.",
+      "Pour tester si un nombre est premier, un diviseur candidat i n'a besoin d'aller que jusqu'à i*i <= n : pas la peine de tester tous les diviseurs jusqu'à n.",
+      "Une fois la liste des premiers triée par ordre décroissant, la recherche dichotomique doit comparer dans le bon sens : si l'élément du milieu est PLUS GRAND que la cible, c'est qu'il faut chercher plus loin (à droite), puisque la liste descend au lieu de monter.",
+    ],
     constraints: ["3 ≤ len(t) ≤ 12", "2 ≤ éléments ≤ 100"],
     example: {
       input: "t = [10, 2, 18, 7, 43, 10, 3], cible = 7",
@@ -88,12 +99,22 @@ def operation_crible(t, cible):
     difficulty: 3,
     sourceNote: "Combine 05_analyse_modulaire.md (filtrage), 03_calcul_arithmetique.md (diviseurs) et 01_tri.md",
     briefing:
-      "BRIEFING — Le service de chiffrement classe les codes numériques selon " +
-      "la parité de leur nombre de diviseurs : un code n'est valide pour la " +
-      "transmission que s'il a un nombre PAIR de diviseurs. Ta mission : " +
-      "filtrer le tableau t pour ne garder que les codes valides, puis les " +
-      "trier par ordre croissant pour la file de transmission. Écris la " +
-      "fonction operation_parite(t) qui renvoie cette liste triée.",
+      "BRIEFING — Le service de chiffrement vient de mettre à jour son " +
+      "protocole de transmission : désormais, un code numérique n'est " +
+      "considéré comme valide pour la file d'attente que s'il possède un " +
+      "nombre PAIR de diviseurs — un reliquat d'une vieille convention " +
+      "militaire selon laquelle un code au nombre impair de diviseurs (donc " +
+      "un carré parfait) est jugé trop prévisible pour être sûr. Le tableau " +
+      "t contient le lot de codes à traiter avant l'envoi. Ta mission : " +
+      "filtrer t pour ne garder que les codes valides selon ce critère, puis " +
+      "les trier par ordre croissant pour respecter l'ordre de la file de " +
+      "transmission. Écris la fonction operation_parite(t) qui renvoie " +
+      "cette liste triée.",
+    hints: [
+      "Il te faut une fonction auxiliaire qui compte le nombre de diviseurs d'un entier n — pense à la réutiliser plutôt que de refaire le calcul à chaque comparaison.",
+      "Construis d'abord la liste filtrée (les valeurs dont le compte de diviseurs est pair), complètement séparée du tri : fais une passe, puis seulement ensuite trie ce qui reste.",
+      "Pour trier, un tri par sélection suffit très bien ici : à chaque tour, cherche le plus petit élément restant et échange-le avec la position courante — pas besoin d'un algorithme plus compliqué.",
+    ],
     constraints: ["3 ≤ len(t) ≤ 10", "1 ≤ éléments ≤ 500"],
     example: {
       input: "t = [4, 9, 10, 16, 6, 25]",
@@ -139,12 +160,22 @@ def operation_parite(t):
     difficulty: 3,
     sourceNote: "Combine 06_optimisation.md (balayage de toutes les paires) et 03_calcul_arithmetique.md (PGCD)",
     briefing:
-      "BRIEFING — Chaque paire d'agents sur le terrain partage une clé " +
-      "commune égale au PGCD de leurs deux codes. L'état-major veut connaître " +
-      "la clé la plus solide (la plus grande) que deux agents du tableau t " +
-      "peuvent former ensemble. Ta mission : balayer TOUTES les paires " +
-      "distinctes possibles, calculer leur PGCD, et retenir le maximum. " +
-      "Écris la fonction operation_duo_pgcd(t) qui renvoie ce PGCD maximal.",
+      "BRIEFING — Protocole de terrain : chaque paire d'agents infiltrés " +
+      "partage une clé de communication commune, égale au PGCD de leurs " +
+      "deux codes personnels. Plus cette clé est grande, plus la liaison " +
+      "radio entre les deux agents est jugée robuste face au brouillage " +
+      "ennemi. L'état-major veut savoir, parmi tous les agents déployés et " +
+      "listés dans le tableau t, quelle est la clé la plus solide que deux " +
+      "d'entre eux peuvent former ensemble — toutes les paires possibles " +
+      "doivent être envisagées, sans en négliger aucune. Ta mission : " +
+      "balayer TOUTES les paires distinctes du tableau, calculer leur PGCD, " +
+      "et retenir le maximum obtenu. Écris la fonction operation_duo_pgcd(t) " +
+      "qui renvoie ce PGCD maximal.",
+    hints: [
+      "Il te faut deux boucles imbriquées pour examiner toutes les paires (i, j) avec i différent de j, sans compter deux fois la même paire ni comparer un agent avec lui-même.",
+      "Pour que j ne reparte pas de zéro à chaque tour (ce qui recompterait des paires déjà vues), fais démarrer j à i + 1 dans la boucle intérieure.",
+      "L'algorithme d'Euclide donne le PGCD de deux nombres a et b en une boucle : tant que b n'est pas nul, remplace (a, b) par (b, a % b) ; le PGCD final est la valeur de a.",
+    ],
     constraints: ["2 ≤ len(t) ≤ 10", "1 ≤ éléments ≤ 500"],
     example: { input: "t = [8, 12, 18, 5]", output: "6" },
     functionName: "operation_duo_pgcd",
@@ -183,13 +214,24 @@ def operation_duo_pgcd(t):
     difficulty: 3,
     sourceNote: "Combine 09_tableaux_2d.md (matrice), 01_tri.md et 02_recherche.md (dichotomie par ligne)",
     briefing:
-      "BRIEFING — matrice représente une grille de tir : chaque ligne est un " +
-      "secteur de portées possibles, dans le désordre. Avant de pouvoir " +
-      "viser, chaque ligne doit être triée. Ta mission : 1) trier chaque " +
-      "ligne de la grille par ordre croissant, 2) localiser par dichotomie " +
-      "dans quelle ligne et à quelle colonne se trouve la portée cible. " +
-      "Écris la fonction operation_grille(matrice, cible) qui renvoie le " +
-      "couple (ligne, colonne), ou (-1, -1) si la cible est hors de portée.",
+      "BRIEFING — La batterie d'artillerie reçoit sa table de tir pour " +
+      "l'assaut imminent : matrice représente la grille de portées " +
+      "possibles, une ligne par secteur de tir, mais les valeurs y ont été " +
+      "notées dans le désordre par les observateurs pressés sur le terrain. " +
+      "Avant que le chef de pièce puisse donner l'ordre de viser, chaque " +
+      "ligne doit impérativement être remise en ordre croissant, sans quoi " +
+      "aucune recherche de portée ne sera fiable. Ta mission se fait en deux " +
+      "temps : 1) trier chaque ligne de la grille par ordre croissant, " +
+      "2) localiser ensuite par dichotomie, secteur par secteur, dans " +
+      "quelle ligne et à quelle colonne se trouve la portée cible annoncée " +
+      "par l'observateur. Écris la fonction operation_grille(matrice, " +
+      "cible) qui renvoie le couple (ligne, colonne), ou (-1, -1) si la " +
+      "cible est hors de portée sur toute la grille.",
+    hints: [
+      "Traite le problème ligne par ligne : pour chaque ligne de la matrice, trie-la d'abord indépendamment des autres avant de penser à la recherche.",
+      "Une fois une ligne triée, une recherche dichotomique classique (comparer le milieu, réduire à gauche ou à droite) te donne sa position dans CETTE ligne — pense à garder l'indice de la ligne en plus de celui de la colonne.",
+      "Si la dichotomie échoue sur une ligne, ce n'est pas forcément fini : il faut essayer la ligne suivante avant de conclure que la cible est hors de portée partout.",
+    ],
     constraints: ["2 ≤ len(matrice) ≤ 6", "chaque ligne a 2 à 6 éléments"],
     example: {
       input: "matrice = [[5, 2, 8], [1, 9, 3]], cible = 9",
@@ -250,14 +292,24 @@ def operation_duo_pgcd(t):
     difficulty: 3,
     sourceNote: "Combine 09_tableaux_2d.md, 03_calcul_arithmetique.md (nombres premiers) et 06_optimisation.md (balayage)",
     briefing:
-      "BRIEFING — Chaque ligne de la matrice correspond à un poste de garde, " +
-      "et chaque code premier qu'elle contient est une sentinelle active. " +
-      "L'état-major veut savoir quel poste a le plus de sentinelles actives. " +
-      "Ta mission : pour chaque ligne, compter ses nombres premiers, puis " +
-      "balayer tous les postes pour trouver celui qui en a le plus. Écris " +
-      "la fonction operation_sentinelle(matrice) qui renvoie le couple " +
-      "(indice_du_poste, nombre_de_sentinelles) du meilleur poste (le " +
-      "premier trouvé en cas d'égalité).",
+      "BRIEFING — Le long de la ligne de défense, chaque ligne de la " +
+      "matrice correspond à un poste de garde distinct, et chaque code " +
+      "premier qu'elle contient représente une sentinelle réellement " +
+      "active à ce poste (les autres codes ne sont que des leurres destinés " +
+      "à tromper une inspection rapide). Avant de décider où masser les " +
+      "renforts, l'état-major veut savoir sans ambiguïté quel poste dispose " +
+      "du plus grand nombre de sentinelles actives. Ta mission : pour " +
+      "chaque ligne de la matrice, compter précisément ses nombres premiers, " +
+      "puis balayer tous les postes pour identifier celui qui en compte le " +
+      "plus (en cas d'égalité stricte entre deux postes, c'est le premier " +
+      "rencontré qui l'emporte). Écris la fonction " +
+      "operation_sentinelle(matrice) qui renvoie le couple " +
+      "(indice_du_poste, nombre_de_sentinelles) du meilleur poste.",
+    hints: [
+      "Découpe le travail en deux étapes bien séparées : d'abord une fonction qui compte les nombres premiers d'UNE seule ligne, ensuite une boucle qui applique cette fonction à chaque ligne de la matrice.",
+      "Garde en mémoire deux variables au fil du balayage : l'indice du meilleur poste vu jusqu'ici, et son compte de sentinelles — mets-les à jour uniquement quand tu trouves STRICTEMENT mieux.",
+      "Pour que le premier poste trouvé en cas d'égalité l'emporte, utilise une comparaison stricte (nombre_courant > meilleur_compte) et non une comparaison large (>=) lors de la mise à jour.",
+    ],
     constraints: ["2 ≤ len(matrice) ≤ 6", "chaque ligne a 2 à 6 éléments"],
     example: {
       input: "matrice = [[4, 6, 8], [2, 3, 5], [7, 9, 10]]",
@@ -312,11 +364,20 @@ def operation_sentinelle(matrice):
     difficulty: 3,
     sourceNote: "Combine 03_calcul_arithmetique.md (somme des diviseurs), 06_optimisation.md et 01_tri.md",
     briefing:
-      "BRIEFING — La puissance de feu d'un code numérique est la somme de " +
-      "tous ses diviseurs. Ta mission : identifier, dans le tableau t, le " +
-      "ou les codes ayant la puissance de feu maximale (balayage), puis les " +
-      "trier par ordre croissant pour le rapport final. Écris la fonction " +
-      "operation_divise(t) qui renvoie cette liste triée.",
+      "BRIEFING — Dans la doctrine du génie militaire, la puissance de feu " +
+      "réelle d'un code numérique ne se résume pas à sa valeur brute : elle " +
+      "se mesure à la somme de TOUS ses diviseurs, du plus petit au plus " +
+      "grand, qui représentent chacun une ressource mobilisable. Le tableau " +
+      "t contient le stock de codes disponibles pour l'opération. Ta " +
+      "mission : identifier, par balayage complet du tableau, le ou les " +
+      "codes ayant la puissance de feu maximale, puis les trier par ordre " +
+      "croissant pour le rapport final transmis au quartier général. Écris " +
+      "la fonction operation_divise(t) qui renvoie cette liste triée.",
+    hints: [
+      "Commence par une fonction auxiliaire qui calcule la somme des diviseurs d'un seul nombre, en testant chaque diviseur candidat de 1 à n inclus.",
+      "Il peut y avoir PLUSIEURS codes qui atteignent la même somme maximale — pense à collecter tous les candidats égaux au maximum, pas seulement le premier trouvé.",
+      "Une fois les candidats identifiés, un tri par sélection classique (chercher le minimum restant à chaque tour) suffit pour les remettre en ordre croissant.",
+    ],
     constraints: ["3 ≤ len(t) ≤ 10", "1 ≤ éléments ≤ 200"],
     example: { input: "t = [6, 10, 12, 28]", output: "[28]" },
     functionName: "operation_divise",
@@ -366,12 +427,22 @@ def operation_divise(t):
     difficulty: 3,
     sourceNote: "Combine 03_calcul_arithmetique.md (décomposition), 05_analyse_modulaire.md et 02_recherche.md",
     briefing:
-      "BRIEFING — Un message codé circule dans le tableau t. Un nombre n'est " +
-      "la bonne clé que si sa décomposition en facteurs premiers compte " +
-      "exactement k facteurs (avec répétition — ex. 32 = 2×2×2×2×2 compte " +
-      "pour 5). Ta mission : parcourir t et renvoyer l'indice de la " +
-      "première clé valide. Écris la fonction operation_code_secret(t, k) " +
-      "qui renvoie cet indice, ou -1 si aucune clé ne convient.",
+      "BRIEFING — Un message codé en provenance d'un agent infiltré circule " +
+      "dans le tableau t, mélangé à des leurres destinés à égarer d'éventuels " +
+      "interception ennemies. Le chiffre convenu stipule qu'un nombre n'est " +
+      "la bonne clé de déchiffrement que si sa décomposition en facteurs " +
+      "premiers compte exactement k facteurs, chaque répétition comptant " +
+      "pour elle-même (exemple : 32 = 2×2×2×2×2 compte pour 5 facteurs, pas " +
+      "pour 1). Ta mission : parcourir t dans l'ordre et renvoyer l'indice " +
+      "de la première clé valide rencontrée — c'est elle, et elle seule, " +
+      "qu'il faut transmettre au service de déchiffrement. Écris la " +
+      "fonction operation_code_secret(t, k) qui renvoie cet indice, ou -1 " +
+      "si aucune clé du tableau ne convient.",
+    hints: [
+      "Sépare bien deux notions : le NOMBRE de facteurs premiers avec répétition (ce qu'on te demande), et le nombre de facteurs premiers DISTINCTS (ce n'est pas la même chose, ex. 8 = 2×2×2 a 3 facteurs avec répétition mais 1 seul distinct).",
+      "Pour décomposer n, fais-le diviser successivement par 2, puis 3, puis 4, etc. : à chaque fois que la division tombe juste, incrémente ton compteur et continue à diviser par le MÊME diviseur avant de passer au suivant.",
+      "La fonction doit s'arrêter dès qu'elle trouve le premier élément de t qui correspond exactement à k facteurs — pas besoin de continuer à parcourir le reste du tableau après l'avoir trouvé.",
+    ],
     constraints: ["2 ≤ len(t) ≤ 12", "2 ≤ éléments ≤ 300", "1 ≤ k ≤ 8"],
     example: { input: "t = [10, 28, 32, 17], k = 5", output: "2" },
     functionName: "operation_code_secret",
@@ -417,12 +488,21 @@ def operation_code_secret(t, k):
     difficulty: 3,
     sourceNote: "Combine 06_optimisation.md (maximum par balayage), 09_tableaux_2d.md et 03_calcul_arithmetique.md",
     briefing:
-      "BRIEFING — matrice est une carte d'altitudes du terrain. Le poste de " +
-      "commandement veut connaître le point culminant exact (ligne, " +
-      "colonne) et savoir si son altitude est un nombre premier (un indice " +
-      "stratégique pour le chiffrement radio). Écris la fonction " +
+      "BRIEFING — L'équipe de reconnaissance en haute altitude a relevé la " +
+      "carte topographique du secteur : matrice représente les altitudes du " +
+      "terrain, case par case. Le poste de commandement a besoin de deux " +
+      "informations précises avant de valider le point de largage : d'abord " +
+      "l'emplacement exact (ligne, colonne) du point culminant de toute la " +
+      "carte, et ensuite si son altitude est un nombre premier — un détail " +
+      "qui, par convention, sert d'indice stratégique pour choisir la clé de " +
+      "chiffrement radio de la zone. Écris la fonction " +
       "operation_everest(matrice) qui renvoie le triplet " +
       "(ligne_du_sommet, colonne_du_sommet, altitude_est_premiere).",
+    hints: [
+      "Initialise ton maximum avec la toute première case de la matrice (matrice[0][0]) et ses coordonnées (0, 0), puis balaye le reste avec deux boucles imbriquées, l'une pour les lignes, l'autre pour les colonnes.",
+      "Ne mets à jour le maximum, la ligne et la colonne mémorisées QUE lorsque tu trouves une valeur strictement plus grande — sinon tu risques de garder les mauvaises coordonnées en cas d'égalité.",
+      "Une fois le sommet trouvé, applique ta fonction de primalité habituelle sur SA valeur uniquement (pas sur toute la matrice) pour obtenir le troisième élément du triplet.",
+    ],
     constraints: ["2 ≤ len(matrice) ≤ 6", "chaque ligne a 2 à 6 éléments", "1 ≤ altitude ≤ 500"],
     example: {
       input: "matrice = [[4, 6, 8], [2, 43, 5], [7, 9, 10]]",
@@ -474,13 +554,23 @@ def operation_everest(matrice):
     difficulty: 3,
     sourceNote: "Combine 09_tableaux_2d.md (diagonale), 01_tri.md et 02_recherche.md",
     briefing:
-      "BRIEFING — matrice représente les temps de trajet d'un convoi sur " +
-      "plusieurs itinéraires (une ligne par itinéraire). Avant le départ, " +
-      "chaque itinéraire doit être trié par temps croissant. Le poste de " +
-      "contrôle veut savoir si un temps cible apparaît sur la diagonale " +
-      "principale de la grille une fois triée — l'itinéraire \"de " +
-      "référence\". Écris la fonction operation_convoi(matrice, cible) qui " +
-      "renvoie l'indice de la diagonale où cible apparaît, ou -1 sinon.",
+      "BRIEFING — Un convoi logistique s'apprête à traverser une zone " +
+      "disputée, et matrice représente les temps de trajet estimés sur " +
+      "plusieurs itinéraires de repli, une ligne par itinéraire. Avant le " +
+      "départ, chaque itinéraire doit impérativement être trié par temps " +
+      "croissant, pour que le convoi emprunte toujours le tronçon le plus " +
+      "rapide disponible à chaque étape. Le poste de contrôle, lui, " +
+      "s'intéresse à une chose précise : savoir si un temps cible apparaît " +
+      "sur la diagonale principale de la grille une fois celle-ci triée — " +
+      "cette diagonale représentant conventionnellement l'itinéraire \"de " +
+      "référence\" validé par l'état-major. Écris la fonction " +
+      "operation_convoi(matrice, cible) qui renvoie l'indice de la diagonale " +
+      "où cible apparaît, ou -1 si elle n'y figure pas.",
+    hints: [
+      "Trie chaque ligne de la matrice indépendamment des autres AVANT de t'intéresser à la diagonale — l'ordre des colonnes change une fois triée, donc fais cette étape en premier.",
+      "La diagonale principale d'une matrice carrée triée, c'est l'ensemble des éléments matrice[i][i] : même indice de ligne et de colonne, pour chaque i.",
+      "Si matrice n'est pas forcément carrée, limite ton parcours de la diagonale au plus petit des deux : le nombre de lignes et le nombre de colonnes de la première ligne.",
+    ],
     constraints: ["2 ≤ len(matrice) ≤ 6", "chaque ligne a autant d'éléments que de lignes"],
     example: {
       input: "matrice = [[5, 2, 9], [8, 1, 3], [7, 6, 4]], cible = 3",
@@ -533,17 +623,26 @@ def operation_everest(matrice):
     difficulty: 3,
     sourceNote: "Mission finale — combine 03_calcul_arithmetique.md, 01_tri.md, 02_recherche.md et 06_optimisation.md",
     briefing:
-      "BRIEFING FINAL — Dernier verrou avant la frontière. Le tableau t " +
-      "contient des codes mêlés à du bruit ; seuls les codes premiers sont " +
-      "de vrais signaux défensifs. Ta mission, en quatre temps : " +
-      "1) isole les signaux premiers de t ; 2) classe-les par puissance " +
-      "décroissante ; 3) localise par dichotomie le rang du signal cible " +
-      "(-1 si absent) ; 4) si la cible est confirmée, balaye tous les " +
-      "signaux voisins deux à deux pour calculer la puissance de combinaison " +
-      "maximale (le plus grand produit de deux signaux consécutifs du " +
-      "classement). Écris la fonction operation_rempart(t, cible) qui " +
-      "renvoie cette puissance maximale, ou -1 si la cible n'est pas un " +
-      "signal confirmé.",
+      "BRIEFING FINAL — Dernier verrou avant la frontière. Toutes les autres " +
+      "opérations ont convergé vers ce point unique, et c'est désormais au " +
+      "tableau t de livrer son dernier secret : il contient des codes " +
+      "mêlés à du bruit de diversion, et seuls les codes premiers " +
+      "constituent de vrais signaux défensifs sur lesquels s'appuyer. Ta " +
+      "mission se déroule en quatre temps, chacun s'appuyant sur le " +
+      "précédent : 1) isole les signaux premiers de t en écartant le bruit ; " +
+      "2) classe ces signaux par puissance décroissante ; 3) localise par " +
+      "dichotomie le rang exact du signal cible dans ce classement (-1 s'il " +
+      "est absent) ; 4) si et seulement si la cible est confirmée, balaye " +
+      "tous les signaux voisins deux à deux dans le classement pour calculer " +
+      "la puissance de combinaison maximale, c'est-à-dire le plus grand " +
+      "produit obtenu entre deux signaux consécutifs. Écris la fonction " +
+      "operation_rempart(t, cible) qui renvoie cette puissance maximale, " +
+      "ou -1 si la cible n'est pas un signal confirmé.",
+    hints: [
+      "Réutilise exactement la même démarche que pour isoler et trier les signaux premiers que dans les opérations précédentes : filtre d'abord, trie ensuite, dichotomie en dernier — ne saute pas directement à l'étape finale.",
+      "L'étape 4 ne doit s'exécuter QUE si la dichotomie de l'étape 3 a confirmé que la cible est bien présente dans la liste triée — sinon la fonction doit renvoyer -1 immédiatement, sans calculer de produit.",
+      "\"Deux signaux consécutifs du classement\" veut dire : pour chaque indice i de 0 à n-2, regarde le produit entre l'élément i et l'élément i+1 de la liste déjà triée, et retiens le plus grand de ces produits.",
+    ],
     constraints: ["3 ≤ len(t) ≤ 12", "2 ≤ éléments ≤ 100"],
     example: {
       input: "t = [10, 2, 18, 7, 43, 3, 10], cible = 7",

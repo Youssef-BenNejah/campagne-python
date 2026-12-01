@@ -28,6 +28,10 @@ export interface Exercise {
    * is what makes a "battle" different every attempt instead of memorizable. */
   randomCase: () => unknown[];
   randomCaseCount?: number;
+  /** Authored hints revealed one at a time, from vague to specific, before
+   * the full reference solution. Falls back to the generic structural nudge
+   * when absent. */
+  hints?: string[];
 }
 
 export function buildTestCases(exercise: Exercise): TestCase[] {
