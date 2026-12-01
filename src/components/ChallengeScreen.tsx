@@ -37,11 +37,14 @@ export function ChallengeScreen({
   backTo,
   backLabel,
   submissionTopicId,
+  dossierImage,
 }: {
   exercise: Exercise;
   backTo: string;
   backLabel: string;
   submissionTopicId: string;
+  /** Small clipped-photo thumbnail shown next to the title, not a cover banner. */
+  dossierImage?: string;
 }) {
   const [code, setCode] = useState(exercise.starterCode);
   const [report, setReport] = useState<GradeReport | null>(null);
@@ -173,7 +176,11 @@ export function ChallengeScreen({
       )}
 
       <div className="grid min-w-0 gap-0 border border-olive-600 lg:grid-cols-2">
-        <DossierPanel label={`Difficulté ${exercise.difficulty}/3`} title={exercise.title}>
+        <DossierPanel
+          label={`Difficulté ${exercise.difficulty}/3`}
+          title={exercise.title}
+          image={dossierImage}
+        >
           <p>{exercise.briefing}</p>
           <ul className="list-inside list-disc space-y-1 text-sm">
             {exercise.constraints.map((c) => (

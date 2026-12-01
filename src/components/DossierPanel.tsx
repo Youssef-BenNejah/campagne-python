@@ -8,10 +8,13 @@ import type { ReactNode } from "react";
 export function DossierPanel({
   label,
   title,
+  image,
   children,
 }: {
   label: string;
   title: string;
+  /** Small clipped-photo thumbnail attached to the dossier, not a cover banner. */
+  image?: string;
   children: ReactNode;
 }) {
   return (
@@ -20,7 +23,16 @@ export function DossierPanel({
         <span className="font-mono text-[11px] text-paper-ink/60">{label}</span>
       </header>
       <div className="px-5 py-4">
-        <h2 className="font-display text-xl font-medium">{title}</h2>
+        <div className="flex items-start gap-4">
+          <h2 className="min-w-0 flex-1 font-display text-xl font-medium">{title}</h2>
+          {image && (
+            <img
+              src={image}
+              alt=""
+              className="h-20 w-20 flex-none rotate-1 border-4 border-paper-100 object-cover shadow-md sm:h-24 sm:w-24"
+            />
+          )}
+        </div>
         <div className="mt-3 space-y-3 text-[15px] leading-relaxed">{children}</div>
       </div>
     </section>

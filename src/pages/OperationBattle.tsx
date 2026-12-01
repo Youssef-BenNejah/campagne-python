@@ -31,18 +31,12 @@ export function OperationBattle() {
   }
 
   return (
-    <>
-      <img
-        src={operationImages[operation.id]}
-        alt=""
-        className="h-48 w-full border-b border-signal-danger-strong object-cover sm:h-64"
-      />
-      <ChallengeScreen
-        exercise={operation}
-        backTo="/"
-        backLabel="carte de campagne"
-        submissionTopicId={operation.topicId}
-      />
-    </>
+    <ChallengeScreen
+      exercise={operation}
+      backTo="/"
+      backLabel="carte de campagne"
+      submissionTopicId={operation.topicId}
+      dossierImage={operationImages[operation.id]}
+    />
   );
 }
