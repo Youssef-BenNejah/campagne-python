@@ -3,12 +3,14 @@ import { ChallengeScreen } from "../components/ChallengeScreen";
 import { operationImages } from "../data/operationImages";
 import { getOperation } from "../data/operations";
 import { isWarUnlocked } from "../data/wars";
-import { isUnlockAllActive } from "../lib/devUnlock";
+import { isSuperuserEmail, isUnlockAllActive } from "../lib/devUnlock";
+import { useAuth } from "../lib/useAuth";
 import { useProgress } from "../lib/useProgress";
 
 export function OperationBattle() {
   const { operationId } = useParams<{ operationId: string }>();
   const operation = operationId ? getOperation(operationId) : undefined;
+  const { session } = useAuth();
   const { clearedByTopic, loading } = useProgress();
 
   if (!operation) {
@@ -23,7 +25,8 @@ export function OperationBattle() {
     );
   }
 
-  if (!isUnlockAllActive() && !isWarUnlocked(operation, clearedByTopic)) {
+  const allUnlocked = isUnlockAllActive() || isSuperuserEmail(session?.user?.email);
+  if (!allUnlocked && !isWarUnlocked(operation, clearedByTopic)) {
     return <Navigate to="/" replace />;
   }
 

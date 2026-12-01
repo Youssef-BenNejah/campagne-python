@@ -7,10 +7,13 @@ import { operations } from "../data/operations";
 import { topics } from "../data/topics";
 import { isWarUnlocked, wars } from "../data/wars";
 import { pickDailyMission } from "../lib/dailyMission";
-import { isUnlockAllActive } from "../lib/devUnlock";
+import { isSuperuserEmail, isUnlockAllActive } from "../lib/devUnlock";
+import { useAuth } from "../lib/useAuth";
 import { useProgress } from "../lib/useProgress";
 
 export function CampaignMap() {
+  const { session } = useAuth();
+  const allUnlocked = isUnlockAllActive() || isSuperuserEmail(session?.user?.email);
   const { clearedByTopic, statsByTopic, xp, loading } = useProgress();
   const dailyMission = loading ? null : pickDailyMission(clearedByTopic, statsByTopic);
   const weakTopic = findWeakestTopic(statsByTopic);
@@ -80,7 +83,7 @@ export function CampaignMap() {
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {wars.map((war) => {
-                const unlocked = isUnlockAllActive() || isWarUnlocked(war, clearedByTopic);
+                const unlocked = allUnlocked || isWarUnlocked(war, clearedByTopic);
                 return (
                   <li key={war.id}>
                     {unlocked ? (
@@ -121,7 +124,7 @@ export function CampaignMap() {
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {operations.map((operation) => {
-                const unlocked = isUnlockAllActive() || isWarUnlocked(operation, clearedByTopic);
+                const unlocked = allUnlocked || isWarUnlocked(operation, clearedByTopic);
                 return (
                   <li key={operation.id}>
                     {unlocked ? (
