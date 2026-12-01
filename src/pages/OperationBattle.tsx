@@ -1,0 +1,36 @@
+import { Navigate, useParams } from "react-router-dom";
+import { ChallengeScreen } from "../components/ChallengeScreen";
+import { getOperation } from "../data/operations";
+import { isWarUnlocked } from "../data/wars";
+import { useProgress } from "../lib/useProgress";
+
+export function OperationBattle() {
+  const { operationId } = useParams<{ operationId: string }>();
+  const operation = operationId ? getOperation(operationId) : undefined;
+  const { clearedByTopic, loading } = useProgress();
+
+  if (!operation) {
+    return <Navigate to="/" replace />;
+  }
+
+  if (loading) {
+    return (
+      <p role="status" aria-busy="true" className="px-5 py-16 text-center font-mono text-sm text-olive-400">
+        Chargement…
+      </p>
+    );
+  }
+
+  if (!isWarUnlocked(operation, clearedByTopic)) {
+    return <Navigate to="/" replace />;
+  }
+
+  return (
+    <ChallengeScreen
+      exercise={operation}
+      backTo="/"
+      backLabel="carte de campagne"
+      submissionTopicId={operation.topicId}
+    />
+  );
+}

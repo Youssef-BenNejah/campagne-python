@@ -8,6 +8,7 @@ import { Grades } from "./pages/Grades";
 import { Journal } from "./pages/Journal";
 import { Login } from "./pages/Login";
 import { Mentor } from "./pages/Mentor";
+import { OperationBattle } from "./pages/OperationBattle";
 import { TopicDetail } from "./pages/TopicDetail";
 import { WarBattle } from "./pages/WarBattle";
 
@@ -53,6 +54,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <WarBattle />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/operation/:operationId"
+          element={
+            <ProtectedRoute>
+              <OperationBattle />
             </ProtectedRoute>
           }
         />

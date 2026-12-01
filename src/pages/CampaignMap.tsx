@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { RankLadder } from "../components/RankLadder";
 import { SectorCard } from "../components/SectorCard";
 import { getExercisesForTopic } from "../data/exercises";
+import { operations } from "../data/operations";
 import { topics } from "../data/topics";
 import { isWarUnlocked, wars } from "../data/wars";
 import { pickDailyMission } from "../lib/dailyMission";
@@ -100,6 +101,49 @@ export function CampaignMap() {
                         </p>
                         <h3 className="mt-1 font-display text-lg font-medium text-paper-300">
                           {war.title}
+                        </h3>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <h2 className="mt-10 font-display text-xl font-semibold text-paper-100">
+              Opérations spéciales
+            </h2>
+            <p className="mt-1 max-w-prose text-sm text-olive-400">
+              Missions classifiées : chacune enchaîne 3 à 4 secteurs dans un seul scénario.
+              Elles demandent plus de maîtrise que les fronts — sécurise chaque secteur requis
+              bien au-delà du strict minimum avant de recevoir le briefing.
+            </p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {operations.map((operation) => {
+                const unlocked = isWarUnlocked(operation, clearedByTopic);
+                return (
+                  <li key={operation.id}>
+                    {unlocked ? (
+                      <Link
+                        to={`/operation/${operation.id}`}
+                        className="block border border-signal-danger-strong bg-bunker-900 p-4 transition-colors hover:border-signal-danger-strong/70"
+                      >
+                        <p className="font-mono text-[11px] text-signal-danger-strong">
+                          classifié — débloqué
+                        </p>
+                        <h3 className="mt-1 font-display text-lg font-medium text-paper-100">
+                          {operation.title}
+                        </h3>
+                      </Link>
+                    ) : (
+                      <div className="border border-olive-700 bg-bunker-900/60 p-4 opacity-60">
+                        <p className="font-mono text-[11px] text-olive-500">
+                          verrouillé — sécurise{" "}
+                          {operation.requiredTopicIds
+                            .map((id) => topics.find((t) => t.id === id)?.name)
+                            .join(", ")}
+                        </p>
+                        <h3 className="mt-1 font-display text-lg font-medium text-paper-300">
+                          {operation.title}
                         </h3>
                       </div>
                     )}
