@@ -1,6 +1,9 @@
 import { FIRST_NAMES, randomInt, shuffledSample } from "../../lib/random";
 import type { Exercise } from "./types";
 
+const LOWER_WORDS = ["ahmed", "mahdi", "salma", "zina", "omar", "nour"] as const;
+const MIXED_STRINGS = ["1014", "A29", "5L79", "20", "7", "9B2"] as const;
+
 export const analyseModulaireExercises: Exercise[] = [
   {
     id: "conversion-majuscules",
@@ -98,6 +101,174 @@ def filtrer_premiers(t):
     randomCase: () => {
       const n = randomInt(3, 8);
       return [Array.from({ length: n }, () => randomInt(2, 50))];
+    },
+  },
+  {
+    id: "pair-ou-impair",
+    topicId: "analyse-modulaire",
+    title: "Pair ou impair",
+    difficulty: 1,
+    sourceNote: "Adapté de 05_analyse_modulaire.md — Exercice 5, partie A",
+    briefing:
+      "Écris la fonction nature(n) qui renvoie la chaîne \"pair\" si n est " +
+      "pair, \"impair\" sinon.",
+    expectsLoop: false,
+    constraints: ["n est un entier"],
+    example: { input: "n = 7", output: '"impair"' },
+    functionName: "nature",
+    starterCode: `def nature(n):
+    # Renvoie "pair" ou "impair".
+    pass
+`,
+    referenceSolution: `def nature(n):
+    if n % 2 == 0:
+        return "pair"
+    return "impair"
+`,
+    fixedCases: [
+      { description: "Impair", args: [7] },
+      { description: "Pair", args: [8] },
+    ],
+    randomCase: () => [randomInt(-100, 100)],
+  },
+  {
+    id: "chaine-numerique",
+    topicId: "analyse-modulaire",
+    title: "Une chaîne de chiffres ?",
+    difficulty: 1,
+    sourceNote: "Adapté de 05_analyse_modulaire.md — Exercice 5, partie D (estnum)",
+    briefing:
+      "Écris la fonction est_numerique(ch) qui renvoie True si ch est une " +
+      "chaîne non vide composée uniquement de chiffres ('0' à '9'), False " +
+      "sinon.",
+    constraints: ["1 ≤ len(ch) ≤ 10"],
+    example: { input: 'ch = "1014"', output: "True" },
+    functionName: "est_numerique",
+    starterCode: `def est_numerique(ch):
+    # Renvoie True si ch ne contient que des chiffres, False sinon.
+    pass
+`,
+    referenceSolution: `def est_numerique(ch):
+    for c in ch:
+        if not ("0" <= c <= "9"):
+            return False
+    return len(ch) > 0
+`,
+    fixedCases: [
+      { description: "Numérique", args: ["1014"] },
+      { description: "Non numérique", args: ["A29"] },
+    ],
+    randomCase: () => [MIXED_STRINGS[randomInt(0, MIXED_STRINGS.length - 1)]],
+  },
+  {
+    id: "filtrer-chaines-numeriques",
+    topicId: "analyse-modulaire",
+    title: "Ne garder que les chiffres",
+    difficulty: 1,
+    sourceNote: "Adapté de 05_analyse_modulaire.md — Exercice 5, partie E",
+    briefing:
+      "Écris la fonction chaines_numeriques(t) qui renvoie, dans l'ordre " +
+      "d'origine, les chaînes de t composées uniquement de chiffres.",
+    constraints: ["2 ≤ len(t) ≤ 20"],
+    example: {
+      input: 't = ["1014", "A29", "5L79", "20"]',
+      output: '["1014", "20"]',
+    },
+    functionName: "chaines_numeriques",
+    starterCode: `def chaines_numeriques(t):
+    # Renvoie les chaines de t composees uniquement de chiffres.
+    pass
+`,
+    referenceSolution: `def est_numerique(ch):
+    for c in ch:
+        if not ("0" <= c <= "9"):
+            return False
+    return len(ch) > 0
+
+
+def chaines_numeriques(t):
+    return [ch for ch in t if est_numerique(ch)]
+`,
+    fixedCases: [
+      { description: "Exemple du cours", args: [["1014", "A29", "5L79", "20"]] },
+    ],
+    randomCase: () => {
+      const n = randomInt(3, 6);
+      return [Array.from({ length: n }, () => MIXED_STRINGS[randomInt(0, MIXED_STRINGS.length - 1)])];
+    },
+  },
+  {
+    id: "chaine-minuscule",
+    topicId: "analyse-modulaire",
+    title: "Tout en minuscules ?",
+    difficulty: 1,
+    sourceNote: "Adapté de 05_analyse_modulaire.md — Exercice 5, partie F",
+    briefing:
+      "Écris la fonction est_minuscule(ch) qui renvoie True si ch est une " +
+      "chaîne non vide composée uniquement de lettres minuscules ('a' à " +
+      "'z'), False sinon.",
+    constraints: ["1 ≤ len(ch) ≤ 15"],
+    example: { input: 'ch = "salma"', output: "True" },
+    functionName: "est_minuscule",
+    starterCode: `def est_minuscule(ch):
+    # Renvoie True si ch ne contient que des minuscules, False sinon.
+    pass
+`,
+    referenceSolution: `def est_minuscule(ch):
+    for c in ch:
+        if not ("a" <= c <= "z"):
+            return False
+    return len(ch) > 0
+`,
+    fixedCases: [
+      { description: "Minuscules", args: ["salma"] },
+      { description: "Contient une majuscule", args: ["Salma"] },
+    ],
+    randomCase: () => {
+      const mot = shuffledSample(LOWER_WORDS, 1)[0];
+      return [Math.random() < 0.5 ? mot : mot[0].toUpperCase() + mot.slice(1)];
+    },
+  },
+  {
+    id: "echanger-et-chercher",
+    topicId: "analyse-modulaire",
+    title: "Permuter puis chercher",
+    difficulty: 2,
+    sourceNote: "Adapté de 05_analyse_modulaire.md — Exercice 4, parties C et D",
+    briefing:
+      "Écris la fonction echanger_et_chercher(t, i, j, e) qui renvoie un " +
+      "couple (nouveau_tableau, present) : nouveau_tableau est une copie de " +
+      "t avec les éléments d'indices i et j permutés, et present vaut True " +
+      "si e se trouve dans ce nouveau tableau, False sinon.",
+    constraints: ["2 ≤ len(t) ≤ 20", "0 ≤ i, j < len(t)"],
+    example: {
+      input: "t = [10, 12, 18, 17, 43, 10], i = 0, j = 2, e = 23",
+      output: "([18, 12, 10, 17, 43, 10], False)",
+    },
+    functionName: "echanger_et_chercher",
+    starterCode: `def echanger_et_chercher(t, i, j, e):
+    # Permute t[i] et t[j] dans une copie de t, puis cherche e dedans.
+    pass
+`,
+    referenceSolution: `def echanger_et_chercher(t, i, j, e):
+    t = list(t)
+    t[i], t[j] = t[j], t[i]
+    present = False
+    for v in t:
+        if v == e:
+            present = True
+    return (t, present)
+`,
+    fixedCases: [
+      { description: "Exemple du cours", args: [[10, 12, 18, 17, 43, 10], 0, 2, 23] },
+    ],
+    randomCase: () => {
+      const n = randomInt(4, 10);
+      const t = Array.from({ length: n }, () => randomInt(10, 99));
+      const i = randomInt(0, n - 1);
+      const j = randomInt(0, n - 1);
+      const e = Math.random() < 0.5 ? t[randomInt(0, n - 1)] : randomInt(100, 200);
+      return [t, i, j, e];
     },
   },
 ];
