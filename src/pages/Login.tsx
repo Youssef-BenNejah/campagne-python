@@ -1,11 +1,14 @@
 import { useId, useState, type FormEvent } from "react";
+import { Navigate } from "react-router-dom";
 import { nameToEmail } from "../lib/nameAuth";
 import { supabase, supabaseConfigured } from "../lib/supabaseClient";
+import { useAuth } from "../lib/useAuth";
 
 type Mode = "login" | "register";
 type Status = "idle" | "sending" | "error";
 
 export function Login() {
+  const { session, loading } = useAuth();
   const [mode, setMode] = useState<Mode>("login");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
@@ -13,6 +16,15 @@ export function Login() {
   const [errorMessage, setErrorMessage] = useState("");
   const nameId = useId();
   const passwordId = useId();
+
+  // Visiting /connexion while already signed in (a stale tab, a bookmark, a
+  // link clicked twice) used to leave the player stuck on the login form
+  // forever — submitting again just re-authenticated the same session with
+  // nothing to navigate them away, since this route isn't behind
+  // ProtectedRoute. Bounce straight back to the campaign map instead.
+  if (!loading && session) {
+    return <Navigate to="/" replace />;
+  }
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
