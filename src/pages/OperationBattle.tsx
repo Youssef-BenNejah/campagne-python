@@ -1,7 +1,9 @@
 import { Navigate, useParams } from "react-router-dom";
 import { ChallengeScreen } from "../components/ChallengeScreen";
+import { operationImages } from "../data/operationImages";
 import { getOperation } from "../data/operations";
 import { isWarUnlocked } from "../data/wars";
+import { isUnlockAllActive } from "../lib/devUnlock";
 import { useProgress } from "../lib/useProgress";
 
 export function OperationBattle() {
@@ -21,16 +23,23 @@ export function OperationBattle() {
     );
   }
 
-  if (!isWarUnlocked(operation, clearedByTopic)) {
+  if (!isUnlockAllActive() && !isWarUnlocked(operation, clearedByTopic)) {
     return <Navigate to="/" replace />;
   }
 
   return (
-    <ChallengeScreen
-      exercise={operation}
-      backTo="/"
-      backLabel="carte de campagne"
-      submissionTopicId={operation.topicId}
-    />
+    <>
+      <img
+        src={operationImages[operation.id]}
+        alt=""
+        className="h-48 w-full border-b border-signal-danger-strong object-cover sm:h-64"
+      />
+      <ChallengeScreen
+        exercise={operation}
+        backTo="/"
+        backLabel="carte de campagne"
+        submissionTopicId={operation.topicId}
+      />
+    </>
   );
 }

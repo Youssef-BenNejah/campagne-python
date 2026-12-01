@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { RankLadder } from "../components/RankLadder";
 import { SectorCard } from "../components/SectorCard";
 import { getExercisesForTopic } from "../data/exercises";
+import { operationImages } from "../data/operationImages";
 import { operations } from "../data/operations";
 import { topics } from "../data/topics";
 import { isWarUnlocked, wars } from "../data/wars";
 import { pickDailyMission } from "../lib/dailyMission";
+import { isUnlockAllActive } from "../lib/devUnlock";
 import { useProgress } from "../lib/useProgress";
 
 export function CampaignMap() {
@@ -78,7 +80,7 @@ export function CampaignMap() {
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {wars.map((war) => {
-                const unlocked = isWarUnlocked(war, clearedByTopic);
+                const unlocked = isUnlockAllActive() || isWarUnlocked(war, clearedByTopic);
                 return (
                   <li key={war.id}>
                     {unlocked ? (
@@ -119,32 +121,46 @@ export function CampaignMap() {
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {operations.map((operation) => {
-                const unlocked = isWarUnlocked(operation, clearedByTopic);
+                const unlocked = isUnlockAllActive() || isWarUnlocked(operation, clearedByTopic);
                 return (
                   <li key={operation.id}>
                     {unlocked ? (
                       <Link
                         to={`/operation/${operation.id}`}
-                        className="block border border-signal-danger-strong bg-bunker-900 p-4 transition-colors hover:border-signal-danger-strong/70"
+                        className="block overflow-hidden border border-signal-danger-strong bg-bunker-900 transition-colors hover:border-signal-danger-strong/70"
                       >
-                        <p className="font-mono text-[11px] text-signal-danger-strong">
-                          classifié — débloqué
-                        </p>
-                        <h3 className="mt-1 font-display text-lg font-medium text-paper-100">
-                          {operation.title}
-                        </h3>
+                        <img
+                          src={operationImages[operation.id]}
+                          alt=""
+                          className="h-32 w-full object-cover opacity-90"
+                        />
+                        <div className="p-4">
+                          <p className="font-mono text-[11px] text-signal-danger-strong">
+                            classifié — débloqué
+                          </p>
+                          <h3 className="mt-1 font-display text-lg font-medium text-paper-100">
+                            {operation.title}
+                          </h3>
+                        </div>
                       </Link>
                     ) : (
-                      <div className="border border-olive-700 bg-bunker-900/60 p-4 opacity-60">
-                        <p className="font-mono text-[11px] text-olive-500">
-                          verrouillé — sécurise{" "}
-                          {operation.requiredTopicIds
-                            .map((id) => topics.find((t) => t.id === id)?.name)
-                            .join(", ")}
-                        </p>
-                        <h3 className="mt-1 font-display text-lg font-medium text-paper-300">
-                          {operation.title}
-                        </h3>
+                      <div className="overflow-hidden border border-olive-700 bg-bunker-900/60 opacity-60">
+                        <img
+                          src={operationImages[operation.id]}
+                          alt=""
+                          className="h-32 w-full object-cover grayscale"
+                        />
+                        <div className="p-4">
+                          <p className="font-mono text-[11px] text-olive-500">
+                            verrouillé — sécurise{" "}
+                            {operation.requiredTopicIds
+                              .map((id) => topics.find((t) => t.id === id)?.name)
+                              .join(", ")}
+                          </p>
+                          <h3 className="mt-1 font-display text-lg font-medium text-paper-300">
+                            {operation.title}
+                          </h3>
+                        </div>
                       </div>
                     )}
                   </li>

@@ -1,6 +1,7 @@
 import { Navigate, useParams } from "react-router-dom";
 import { ChallengeScreen } from "../components/ChallengeScreen";
 import { getWar, isWarUnlocked } from "../data/wars";
+import { isUnlockAllActive } from "../lib/devUnlock";
 import { useProgress } from "../lib/useProgress";
 
 export function WarBattle() {
@@ -20,7 +21,7 @@ export function WarBattle() {
     );
   }
 
-  if (!isWarUnlocked(war, clearedByTopic)) {
+  if (!isUnlockAllActive() && !isWarUnlocked(war, clearedByTopic)) {
     return <Navigate to="/" replace />;
   }
 
